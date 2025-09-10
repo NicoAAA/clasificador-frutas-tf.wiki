@@ -1,5 +1,5 @@
 API de Clasificación de Productos Agrícolas (AWS Serverless)
-Esta API permite clasificar productos agrícolas de Cundinamarca en categorías predefinidas usando un modelo de IA real desplegado en Amazon Rekognition. El proyecto está construido con FastAPI y desplegado en una arquitectura serverless en AWS, lo que la hace escalable, segura y costo-eficiente.
+Esta API permite clasificar productos agrícolas de Cundinamarca en categorías predefinidas usando un modelo de IA desplegado en Amazon Rekognition. El proyecto está construido con FastAPI y desplegado en una arquitectura serverless en AWS, lo que la hace escalable, segura y costo-eficiente.
 
 Está diseñada para ser consumida fácilmente desde aplicaciones frontend (como React Native) y otros clientes HTTP.
 
@@ -19,7 +19,7 @@ La API está disponible a través de un endpoint público proporcionado por API 
 
 URL Base: https://{api-id}.execute-api.{region}.amazonaws.com
 
-Reemplaza {api-id} y {region} con los valores específicos de tu despliegue.
+Nota: Reemplaza {api-id} y {region} con los valores específicos de tu despliegue.
 
 Ejemplo de uso con cURL
 Puedes probar el endpoint de clasificación directamente desde tu terminal:
@@ -31,7 +31,7 @@ curl -X POST \
 Ejemplo de uso con Postman
 Establece el método en POST.
 
-Introduce la URL completa del endpoint.
+Introduce la URL completa del endpoint: https://{api-id}.execute-api.{region}.amazonaws.com/api/v1/classify/
 
 Ve a la pestaña Body y selecciona form-data.
 
@@ -45,16 +45,12 @@ GET /
 
 Descripción: Endpoint de prueba para verificar que la API está activa.
 
-URL de Producción: https://{api-id}.execute-api.{region}.amazonaws.com/
-
 Respuesta: { "message": "Bienvenido a la API de Clasificación de Productos" }
 
 2. Clasificación de Producto
 POST /api/v1/classify/
 
 Descripción: Recibe una imagen y devuelve la categoría y nombre del producto detectado.
-
-URL de Producción: https://{api-id}.execute-api.{region}.amazonaws.com/api/v1/classify/
 
 Body: multipart/form-data con el campo file conteniendo la imagen.
 
@@ -105,8 +101,6 @@ fetch(apiUrl, {
   });
 
 Desarrollo Local 💻
-Si quieres modificar o extender la API, puedes ejecutarla en tu máquina local.
-
 Clona el repositorio y crea un entorno virtual.
 
 Instala las dependencias:
@@ -133,5 +127,5 @@ Estructura del Proyecto
 ├── Dockerfile              # Instrucciones para construir la imagen para Lambda
 └── requirements.txt        # Dependencias del proyecto
 
-Licencia
+## Licencia
 Este proyecto es de uso libre para fines educativos y de desarrollo.
