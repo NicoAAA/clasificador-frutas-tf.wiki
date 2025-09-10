@@ -31,4 +31,8 @@ Puedes probar el endpoint de clasificación directamente desde tu terminal:
 ```bash
 curl -X POST \
   -F "file=@/ruta/a/tu/imagen.jpg" \
-  "https://{api-id}.execute-api.{region}[.amazonaws.com/api/v1/classify/](https://.amazonaws.com/api/v1/classify/)"
+  "https://{api-id}.execute-api.{region}[.amazonaws.com/api/v1/classify/](https://.amazonaws.com/api/v1/classify/)"                                               
+
+
+
+<img width="1600" height="898" alt="image" src="https://github.com/user-attachments/assets/686d1319-6460-4337-a5cd-fd90fdbcf989" />
