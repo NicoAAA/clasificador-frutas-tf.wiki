@@ -36,4 +36,51 @@ curl -X POST \
 
 ### Ejemplo de uso con Postman
 
-<img width="1050" height="512" alt="image" src="https://github.com/user-attachments/assets/686d1319-6460-4337-a5cd-fd90fdbcf989" />
+<img width="1050" height="512" alt="image" src="https://github.com/user-attachments/assets/686d1319-6460-4337-a5cd-fd90fdbcf989" />                Ejemplo de response: 
+```
+{
+    "sugerencia_principal": {
+        "nombre_producto": "Lechuga",
+        "categoria": "Verduras",
+        "confianza": 1.0,
+        "caja_coordenadas": []
+    },
+    "sugerencias_alternativas": [
+        {
+            "nombre_producto": "Food",
+            "confianza": 1.0,
+            "caja_coordenadas": []
+        },
+        {
+            "nombre_producto": "Produce",
+            "confianza": 1.0,
+            "caja_coordenadas": []
+        },
+        {
+            "nombre_producto": "Planta",
+            "confianza": 1.0,
+            "caja_coordenadas": []
+        },
+        {
+            "nombre_producto": "Vegetable",
+            "confianza": 1.0,
+            "caja_coordenadas": []
+        },
+        {
+            "nombre_producto": "Fruit",
+            "confianza": 0.82,
+            "caja_coordenadas": []
+        },
+        {
+            "nombre_producto": "Pear",
+            "confianza": 0.82,
+            "caja_coordenadas": [
+                0.14153644442558289,
+                0.09447529166936874,
+                0.551271915435791,
+                0.8824648857116699
+            ]
+        }
+    ]
+}
+```
