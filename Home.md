@@ -35,4 +35,4 @@ curl -X POST \
 ```
 
 
-<img width="1050" height="898" alt="image" src="https://github.com/user-attachments/assets/686d1319-6460-4337-a5cd-fd90fdbcf989" />
+<img width="1050" height="512" alt="image" src="https://github.com/user-attachments/assets/686d1319-6460-4337-a5cd-fd90fdbcf989" />
