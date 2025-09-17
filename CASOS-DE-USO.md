@@ -6,8 +6,6 @@
 ├── components
 │   ├── ImagePickerModal.js
 │   └── ProductForm.js
-├── constants
-│   └── apiConfig.js
 ├── screens
 │   └── ProductRegistrationScreen.js
 ├── services
