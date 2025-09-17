@@ -233,7 +233,7 @@ const localStyles = StyleSheet.create({
 }) 
 
 export default ProductForm;
-``
+```
 
 ## Screen - Logica de llenado del formulario
 
