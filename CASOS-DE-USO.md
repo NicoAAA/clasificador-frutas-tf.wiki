@@ -1,6 +1,6 @@
 # Caso de uso en reacnative para autollenado de un formulario.
 
-## Services - Conección a la API
+## Services - Conexión a la API
 ```Javascript
 
 /**
