@@ -84,7 +84,7 @@ export const createProduct = (productData) => {
 
 ## Component - Formulario
 
-```
+```Javascript
 import React from 'react';
 import { View, Text, TextInput, Button,StyleSheet } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
@@ -237,7 +237,7 @@ export default ProductForm;
 
 ## Screen - Logica de llenado del formulario
 
-```
+```Javascript
 import React from 'react';
 import { View, Text, TextInput, Button,StyleSheet } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
