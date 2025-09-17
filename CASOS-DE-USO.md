@@ -18,8 +18,8 @@
 // src/services/apiService.js
 
 // URL del endpoint de la API de reconocimiento de imágenes.
-// IMPORTANTE: Esta URL debe ser la IP de tu red local durante el desarrollo
-// o la URL pública del servidor desplegado en producción.
+// IMPORTANTE: Esta URL debe ser la URL pública del servidor.
+
 const AI_API_URL = 'https://cru5oqtv92.execute-api.us-east-2.amazonaws.com/api/v1/classify/';
 
 
