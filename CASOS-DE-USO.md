@@ -124,35 +124,27 @@ export const createProduct = (productData) => {
 ```Javascript
 /**
  * @file ProductForm.js
- * @description Componente presentacional (dumb component) que renderiza la interfaz de usuario
- * del formulario para registrar un nuevo producto.
- * @exports ProductForm
- *
- * @summary
- * Este componente es puramente visual. No contiene lógica de negocio ni gestiona su propio estado complejo.
- * Recibe todos los datos y las funciones para manejar eventos (como cambios en los inputs o clics en botones)
- * a través de `props` desde un componente padre (contenedor), como `ProductRegistrationScreen`.
- * Esto lo hace altamente reutilizable y fácil de probar.
+ * @description Componente presentacional (UI) que renderiza el formulario de registro de producto.
+ * Es un componente "tonto" que depende de un padre para la gestión del estado y la lógica.
  */
-
-// src/components/ProductForm.js
 import React from 'react';
 import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import { styles } from '../styles/formStyles';
 
 /**
- * Renderiza el formulario de producto.
- * @param {object} props - Las propiedades pasadas al componente.
- * @param {object} props.productData - Objeto que contiene los valores actuales de los campos del formulario (name, description, etc.).
- * @param {function} props.setProductData - Función para actualizar el estado `productData` en el componente padre.
- * @param {Array<object>} props.categories - Array de objetos de categoría para poblar el Picker de categorías.
- * @param {string|number} props.selectedCategory - El ID de la categoría actualmente seleccionada.
- * @param {function} props.setSelectedCategory - Función para actualizar el estado de la categoría seleccionada en el padre.
- * @param {function} props.handleSubmit - Función a ejecutar cuando se presiona el botón "Registrar Producto".
- * @param {function} props.onAiFillRequest - Función a ejecutar cuando se presiona el botón "Llenar Formulario con IA".
- * @param {boolean} props.isRecognizing - Booleano que indica si el proceso de IA está en curso (para mostrar un estado de carga).
- * @returns {JSX.Element} El formulario renderizado.
+ * Renderiza la interfaz de usuario del formulario de producto.
+ *
+ * @param {{
+ * productData: object,          // Objeto con los valores de los campos del formulario.
+ * setProductData: function,     // Función para actualizar el estado `productData`.
+ * categories: Array<object>,    // Lista de categorías para el Picker.
+ * selectedCategory: any,        // ID de la categoría seleccionada.
+ * setSelectedCategory: function,// Función para actualizar la categoría seleccionada.
+ * handleSubmit: function,       // Callback para el botón "Registrar Producto".
+ * onAiFillRequest: function,    // Callback para el botón de autollenado con IA.
+ * isRecognizing: boolean,       // Flag para mostrar el estado de carga de la IA.
+ * }} props
  */
 const ProductForm = ({
   productData,
@@ -164,15 +156,9 @@ const ProductForm = ({
   onAiFillRequest,
   isRecognizing,
 }) => {
-  // Desestructuración de los datos del producto para un acceso más limpio en el JSX.
   const { name, description, price, stock, unitOfMeasure, state } = productData;
 
-  /**
-   * Manejador genérico para actualizar los campos del estado `productData`.
-   * Permite reutilizar la misma función para múltiples inputs de texto.
-   * @param {string} field - El nombre de la propiedad del estado a actualizar (ej. 'name', 'price').
-   * @param {string|number} value - El nuevo valor para el campo.
-   */
+  // Manejador genérico para actualizar cualquier campo del estado del producto.
   const handleInputChange = (field, value) => {
     setProductData(prevData => ({ ...prevData, [field]: value }));
   };
@@ -181,19 +167,16 @@ const ProductForm = ({
     <View>
       <Text style={styles.title}>Registrar Nuevo Producto</Text>
 
-      {/* === SECCIÓN DE INTELIGENCIA ARTIFICIAL === */}
       <View style={localStyles.aiButtonContainer}>
         <Button
           title="🤖 Llenar Formulario con IA"
           onPress={onAiFillRequest}
-          disabled={isRecognizing} // El botón se deshabilita mientras la IA procesa.
+          disabled={isRecognizing}
           color="#6200ee"
         />
       </View>
-      {/* Renderizado condicional del texto de carga: solo se muestra si `isRecognizing` es true. */}
       {isRecognizing && <Text style={localStyles.loadingText}>Reconociendo imagen...</Text>}
 
-      {/* === CAMPOS DEL FORMULARIO === */}
       <Text style={styles.label}>Nombre del Producto</Text>
       <TextInput
         style={styles.input}
@@ -250,9 +233,8 @@ const ProductForm = ({
         <Picker
           selectedValue={selectedCategory}
           onValueChange={(value) => setSelectedCategory(value)}
-          enabled={categories.length > 0} // El Picker se habilita solo cuando las categorías han cargado.
+          enabled={categories.length > 0}
         >
-          {/* Renderizado condicional: muestra las categorías o un mensaje de carga. */}
           {categories.length > 0 ? (
             categories.map(cat => <Picker.Item key={cat.id} label={cat.name} value={cat.id} />)
           ) : (
@@ -274,7 +256,6 @@ const ProductForm = ({
         </Picker>
       </View>
       
-      {/* === BOTÓN DE ENVÍO === */}
       <View style={styles.buttonContainer}>
         <Button title="Registrar Producto" onPress={handleSubmit} />
       </View>
@@ -282,7 +263,7 @@ const ProductForm = ({
   );
 };
 
-// Estilos que son específicos y locales para este componente.
+// Estilos locales específicos para este componente.
 const localStyles = StyleSheet.create({
   aiButtonContainer: {
     marginBottom: 20,
