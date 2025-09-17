@@ -1,7 +1,7 @@
 # Caso de uso en reacnative para autollenado de un formulario.
 
 ## Estructura del proyecto
- ```
+ ```Shell
 .
 ├── components
 │   ├── ImagePickerModal.js
@@ -14,7 +14,7 @@
 │   └── apiService.js
 └── styles
     └── formStyles.js
-``
+```
 
 ## Services - Conexión a la API
 ```Javascript
