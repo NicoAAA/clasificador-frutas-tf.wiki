@@ -1,5 +1,21 @@
 # Caso de uso en reacnative para autollenado de un formulario.
 
+## Estructura del proyecto
+ ```
+.
+├── components
+│   ├── ImagePickerModal.js
+│   └── ProductForm.js
+├── constants
+│   └── apiConfig.js
+├── screens
+│   └── ProductRegistrationScreen.js
+├── services
+│   └── apiService.js
+└── styles
+    └── formStyles.js
+``
+
 ## Services - Conexión a la API
 ```Javascript
 
