@@ -1,8 +1,8 @@
 # Caso de uso en reacnative para autollenado de un formulario.
 
 ## Estructura del proyecto
- ```Shell
-.
+```Shell
+
 ├── components
 │   ├── ImagePickerModal.js
 │   └── ProductForm.js
