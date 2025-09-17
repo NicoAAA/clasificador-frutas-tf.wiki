@@ -19,98 +19,77 @@
 
 /**
  * @file apiService.js
- * @description Módulo de servicio para la comunicación con las APIs.
- * @exports recognizeImage, fetchCategories, createProduct
- *
- * @summary
- * Este archivo centraliza todas las llamadas de red a los servicios backend.
- * Abstrae la lógica de `fetch` y la construcción de peticiones, permitiendo que los
- * componentes de la UI sean más limpios y se enfoquen solo en la presentación.
- * Incluye tanto servicios reales (IA) como simulados (backend de productos) para facilitar el desarrollo.
+ * @description Centraliza la comunicación con los servicios backend de la aplicación.
+ * Contiene la llamada real a la API de IA y funciones simuladas para el resto del backend.
  */
 
-// src/services/apiService.js
-
-// URL del endpoint de la API de reconocimiento de imágenes.
-// IMPORTANTE: Esta URL debe ser la URL pública del servidor.
-
-const AI_API_URL = 'https://cru5oqtv92.execute-api.us-east-2.amazonaws.com/api/v1/classify/';
-
-
-// --- Servicio REAL de IA ---
+// ===================================================================================
+// SERVICIO REAL DE INTELIGENCIA ARTIFICIAL
+// ===================================================================================
 
 /**
- * Envía una imagen a la API de IA (FastAPI/Rekognition) para su análisis.
- * Construye una petición `multipart/form-data` para el envío del archivo.
+ * URL del endpoint del servicio de reconocimiento.
+ * @constant {string}
+ * @example Para desarrollo local: 'http://192.168.1.10:8000/api/v1/classify/'
+ */
+const AI_API_URL = 'https://cru5oqtv92.execute-api.us-east-2.amazonaws.com/api/v1/classify/';
+
+/**
+ * Envía una imagen a la API de IA y devuelve la sugerencia de producto.
  * @async
- * @param {string} imageUri - La URI local del archivo de imagen (ej. 'file:///...').
- * @returns {Promise<object|null>} Una promesa que resuelve al objeto de sugerencia
- * (`sugerencia_principal`) si el reconocimiento es exitoso.
- * @throws {Error} Lanza un error si la petición de red falla o si la API
- * devuelve una respuesta de error (ej. status 4xx, 5xx).
+ * @param {string} imageUri - La URI local de la imagen seleccionada (ej. 'file:///...').
+ * @returns {Promise<object|null>} Una promesa que resuelve con el objeto de la sugerencia.
  */
 export const recognizeImage = async (imageUri) => {
-  // FormData es el formato estándar para enviar archivos a través de HTTP.
   const formData = new FormData();
-  
-  // Extrae el nombre y tipo de archivo desde la URI para construir el payload.
   const uriParts = imageUri.split('.');
   const fileType = uriParts[uriParts.length - 1];
   const fileName = imageUri.split('/').pop();
 
-  // Añade la imagen al FormData con la clave "file", que es la que espera el backend de FastAPI.
-  formData.append('file', { 
-    uri: imageUri, 
-    name: fileName, 
-    type: `image/${fileType}` 
+  // La API espera un campo 'file' de tipo multipart/form-data.
+  formData.append('file', {
+    uri: imageUri,
+    name: fileName,
+    type: `image/${fileType}`,
   });
 
   try {
-    // Realiza la petición POST a la API de IA.
     const response = await fetch(AI_API_URL, {
       method: 'POST',
       body: formData,
       headers: {
-        // Al usar FormData con fetch, este header a menudo es establecido automáticamente
-        // por el navegador/entorno de ejecución, incluyendo el 'boundary' necesario.
-        // Se mantiene aquí por claridad.
         'Content-Type': 'multipart/form-data',
       },
     });
 
-    // Parsea la respuesta JSON del servidor.
     const responseData = await response.json();
-    
-    // Si la respuesta HTTP no fue exitosa (ej. status 404, 500), lanza un error.
+
     if (!response.ok) {
-      // FastAPI suele devolver errores en una propiedad "detail".
-      throw new Error(responseData.detail || "Error en la clasificación.");
+      throw new Error(responseData.detail || "Error en la clasificación de la imagen.");
     }
     
-    // Devuelve el objeto de sugerencia para que el componente lo utilice.
-    console.log("Sugerencia recibida:", responseData.sugerencia_principal);
-    return responseData.sugerencia_principal; 
+    return responseData.sugerencia_principal;
 
   } catch (error) {
-    // Captura errores de red (ej. `Network request failed`) o los errores lanzados arriba.
     console.error("Error en recognizeImage:", error);
-    throw error; // Relanza el error para que el componente que llamó a la función pueda manejarlo.
+    // Relanza el error para que sea manejado por el componente que llama a esta función.
+    throw error;
   }
 };
 
 
-// --- SIMULACIÓN del Backend de Productos ---
+// ===================================================================================
+// SERVICIOS SIMULADOS PARA EL BACKEND DE PRODUCTOS
+// (Estas funciones deben ser reemplazadas por llamadas reales a la API principal)
+// ===================================================================================
 
 /**
  * [SIMULADO] Obtiene la lista de categorías de productos.
- * En un entorno real, esta función haría una petición GET a un endpoint del backend (ej. /api/categories).
- * @returns {Promise<Array<object>>} Una promesa que resuelve a un array de objetos
- * de categoría, donde cada objeto tiene `id` y `name`.
+ * @returns {Promise<Array<{id: number, name: string}>>} Una promesa que resuelve con una lista de categorías.
  */
 export const fetchCategories = () => {
   console.log("SIMULANDO llamada a fetchCategories...");
   return new Promise(resolve => {
-    // setTimeout simula la latencia de una llamada de red.
     setTimeout(() => {
       resolve([
         { id: 1, name: 'Frutas' },
@@ -118,28 +97,24 @@ export const fetchCategories = () => {
         { id: 3, name: 'Lácteos' },
         { id: 4, name: 'Carnes' },
       ]);
-    }, 500); // Retraso de 0.5 segundos.
+    }, 500);
   });
 };
 
 /**
- * [SIMULADO] Envía los datos de un nuevo producto para su creación en el backend.
- * En un entorno real, haría una petición POST con los datos del producto en el cuerpo (body).
- * @param {object} productData - Objeto con todos los datos del producto a registrar.
- * @returns {Promise<object>} Una promesa que resuelve al objeto del producto recién
- * creado, usualmente devuelto por la API con un `id` asignado por la base de datos.
+ * [SIMULADO] Registra un nuevo producto en el sistema.
+ * @param {object} productData - Objeto con los datos del producto a registrar.
+ * @returns {Promise<object>} Una promesa que resuelve con el objeto del producto creado (incluyendo un ID falso).
  */
 export const createProduct = (productData) => {
   console.log("SIMULANDO llamada a createProduct con:", productData);
   return new Promise(resolve => {
-    // Simula la latencia de la red.
     setTimeout(() => {
-      // Devuelve los mismos datos enviados más un ID falso para simular una respuesta exitosa del backend.
       resolve({
         ...productData,
         id: Math.floor(Math.random() * 1000),
       });
-    }, 800); // Retraso de 0.8 segundos.
+    }, 800);
   });
 };
 ```
